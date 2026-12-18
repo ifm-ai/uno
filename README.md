@@ -40,7 +40,9 @@ features two sets of weights:
 
 To sample from `Uno`, we propose **$\Psi$-Spec** sampler, which enables provably lossless multi-token prediction from the AR distribution.
 - Unlike speculative decoding methods, `Uno` does not require a separately trained draft model and achieves higher throughput across all batch sizes.
-- Unlike self-speculative deciding approaches, `Uno` is lossless. 
+- Unlike self-speculative decoding approaches, `Uno` is lossless. 
+
+Uno adapters are released for two [K2 Horizon](https://ifm.ai/k2/) models from the Institute of Foundation Models (IFM) at MBZUAI: K2 Horizon 7B and K2 Horizon 0.9B. The base weights stay frozen. On K2 Horizon, Uno speeds up generation by up to 2.2x, as reported in the [K2 Horizon technical report (arXiv 2611.21003)](https://arxiv.org/abs/2611.21003). K2 Horizon: [models](https://huggingface.co/collections/IFM/k2-horizon), [docs](https://docs.ifm.ai). K2 Horizon is not related to Kimi K2 from Moonshot AI.
 
 
 In this repo, we release the code for:
@@ -74,6 +76,7 @@ In this repo, we release the code for:
   - [Inference](#inference)
   - [Evaluation](#evaluation)
 - [Acknowledgements](#acknowledgements)
+- [License](#license)
 - [Citation](#citation)
 
 ## Code Organization
@@ -126,8 +129,8 @@ MAX_JOBS=16 python -m pip install --no-build-isolation .
 
 | Model | Base model | Uno weights |
 | --- | --- | --- |
-| Uno 7B | [IFM/K2-Horizon-7B](https://huggingface.co/IFM/K2-Horizon-7B) | [IFM/K2-Horizon-7B-Uno](https://huggingface.co/IFM/K2-Horizon-7B-Uno) |
-| Uno 0.9B | [IFM/K2-Horizon-0.9B](https://huggingface.co/IFM/K2-Horizon-0.9B) | [IFM/K2-Horizon-0.9B-Uno](https://huggingface.co/IFM/K2-Horizon-0.9B-Uno) |
+| Uno 7B (K2 Horizon 7B; recipe folder `examples/uno_8B`) | [IFM/K2-Horizon-7B](https://huggingface.co/IFM/K2-Horizon-7B) | [IFM/K2-Horizon-7B-Uno](https://huggingface.co/IFM/K2-Horizon-7B-Uno) |
+| Uno 0.9B (K2 Horizon 0.9B; recipe folder `examples/uno_1B`) | [IFM/K2-Horizon-0.9B](https://huggingface.co/IFM/K2-Horizon-0.9B) | [IFM/K2-Horizon-0.9B-Uno](https://huggingface.co/IFM/K2-Horizon-0.9B-Uno) |
 | Uno Qwen3 8B | [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) | [s-sahoo/uno-qwen3-8B](https://huggingface.co/s-sahoo/uno-qwen3-8B) |
 
 ## Reproducing Experiments
@@ -190,11 +193,11 @@ same shared `inference.py` workflow:
 bash examples/uno_qwen3_8B/run_inference.sh \
   --prompt "Solve 2 + 2 and explain your reasoning."
 
-# Uno 7B
+# Uno 7B (K2 Horizon 7B)
 bash examples/uno_8B/run_inference.sh \
   --prompt "Solve 2 + 2 and explain your reasoning."
 
-# Uno 1B
+# Uno 0.9B (K2 Horizon 0.9B)
 bash examples/uno_1B/run_inference.sh \
   --prompt "Solve 2 + 2 and explain your reasoning."
 ```
@@ -251,10 +254,10 @@ export DATA_PARALLEL_SIZE=1
 # Uno Qwen3 8B
 bash examples/uno_qwen3_8B/run_eval.sh gsm8k
 
-# Uno 8B
+# Uno 7B (K2 Horizon 7B)
 bash examples/uno_8B/run_eval.sh gsm8k
 
-# Uno 1B
+# Uno 0.9B (K2 Horizon 0.9B)
 bash examples/uno_1B/run_eval.sh gsm8k
 ```
 
@@ -287,7 +290,7 @@ DATA_PARALLEL_SIZE=1 \
   bash evaluation/run_suite.sh
 ```
 
-Set `MODEL_EXAMPLE` to `uno_qwen3_8B`, `uno_7B`, or `uno_0.9B`.
+Set `MODEL_EXAMPLE` to `uno_qwen3_8B`, `uno_8B` (K2 Horizon 7B), or `uno_1B` (K2 Horizon 0.9B).
 
 ## Acknowledgements
 
@@ -296,6 +299,10 @@ Uno's runtime builds on
 utilities are adapted from
 [LlamaFactory](https://github.com/hiyouga/LlamaFactory). See [NOTICE](NOTICE)
 for attribution and license notices.
+
+## License
+
+Uno is released under the [Apache 2.0 License](LICENSE). See [NOTICE](NOTICE) for third-party attribution.
 
 ## Citation
 
